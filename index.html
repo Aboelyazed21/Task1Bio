@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aboelyazed | Breast Cancer AI Research</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        body { background: #020617; color: #f8fafc; font-family: 'Outfit', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        /* Glassmorphism Cards */
+        .glass-card { 
+            background: rgba(30, 41, 59, 0.4); 
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 1.5rem;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover { border-color: rgba(59, 130, 246, 0.5); transform: translateY(-5px); box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3); }
+        
+        /* Typography */
+        .text-gradient { background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .report-text { line-height: 1.8; color: #cbd5e1; font-weight: 300; font-size: 1.05rem; }
+        .section-title { font-size: 2rem; font-weight: 800; color: #f8fafc; margin-bottom: 1.5rem; display: flex; gap: 0.75rem; align-items: center; }
+        .sub-title { font-size: 1.25rem; font-weight: 600; color: #94a3b8; margin-top: 2rem; margin-bottom: 1rem; border-left: 3px solid #38bdf8; padding-left: 10px; }
+        
+        /* VIP Name Animations */
+        .vip-dr { background: linear-gradient(270deg, #c084fc, #ec4899, #c084fc); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-shift 3s ease infinite; font-size: 1.2rem; font-weight: 900; filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.4)); }
+        .vip-ta { background: linear-gradient(270deg, #34d399, #3b82f6, #34d399); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-shift 3s ease infinite reverse; font-size: 1.2rem; font-weight: 900; filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.4)); }
+        @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        /* Compiler UI */
+        .compiler-window { border-radius: 1rem; overflow: hidden; border: 1px solid #334155; background: #0f172a; }
+        .compiler-header { background: #1e293b; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; }
+        .code-area { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; width: 100%; min-height: 250px; background: #0f172a; color: #e2e8f0; padding: 1rem; border: none; outline: none; resize: vertical; }
+        .terminal-output { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; background: #000; color: #4ade80; padding: 1rem; min-height: 150px; white-space: pre-wrap; }
+        
+        /* Glow Button */
+        .btn-run { background: linear-gradient(90deg, #3b82f6, #8b5cf6); box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); transition: 0.3s; }
+        .btn-run:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(59, 130, 246, 0.6); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        
+        .bio-highlight { border-left: 4px solid #f43f5e; background: linear-gradient(90deg, rgba(244, 63, 94, 0.05) 0%, transparent 100%); }
+        
+        /* Lightbox Image Background Fix */
+        .plot-img-bg { background-color: #f8fafc; } /* خلفية بيضاء لصور الـ Plots لتكون واضحة */
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 glass-card !rounded-none !border-x-0 !border-t-0 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <span class="font-bold tracking-widest text-sm uppercase flex items-center gap-2">
+                <i data-lucide="activity" class="text-blue-400"></i> Data Mining Project
+            </span>
+            <div class="hidden md:flex gap-6 text-xs font-bold text-slate-400">
+                <a href="#intro" class="hover:text-blue-400 transition">Introduction</a>
+                <a href="#methods" class="hover:text-blue-400 transition">Methods</a>
+                <a href="#results" class="hover:text-blue-400 transition">Results</a>
+                <a href="#bio" class="hover:text-rose-400 transition flex items-center gap-1"><i data-lucide="dna" class="w-3 h-3"></i> Bio</a>
+                <a href="#compiler" class="text-blue-400 hover:text-blue-300 transition flex items-center gap-1"><i data-lucide="terminal" class="w-3 h-3"></i> Live Code</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 pt-32 pb-20">
+        
+        <header class="text-center mb-20" data-aos="fade-down" data-aos-duration="1000">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-8 leading-tight">
+                Breast Cancer Classification using <br>
+                <span class="text-gradient">k-Nearest Neighbors</span>
+            </h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-2 mt-6 text-left">
+                <div class="glass-card p-6 border-l-4 border-l-blue-500 flex flex-col justify-center">
+                    <div class="mb-4">
+                        <p class="text-[10px] uppercase text-blue-400 font-bold tracking-wider mb-1">Student Name</p>
+                        <p class="text-lg font-bold text-slate-200">Aboelyazed Hatem</p>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-[10px] uppercase text-blue-400 font-bold tracking-wider mb-1">Student ID</p>
+                        <p class="text-lg font-bold font-mono text-slate-300">12345678</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase text-blue-400 font-bold tracking-wider mb-1">Course</p>
+                        <p class="text-sm font-bold text-slate-300">Bioinformatics / Data Mining</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6 border-l-4 border-l-purple-500 relative group overflow-hidden flex flex-col justify-center items-center text-center">
+                    <div class="absolute inset-0 bg-purple-500/5 group-hover:bg-purple-500/10 transition duration-500"></div>
+                    <i data-lucide="award" class="w-8 h-8 text-purple-400 mb-3 opacity-80 group-hover:scale-110 transition duration-300"></i>
+                    <p class="text-[10px] uppercase text-purple-400 font-bold tracking-widest mb-2">Supervised By</p>
+                    <p class="vip-dr">Dr. Manal</p> 
+                </div>
+
+                <div class="glass-card p-6 border-l-4 border-l-emerald-500 relative group overflow-hidden flex flex-col justify-center items-center text-center">
+                    <div class="absolute inset-0 bg-emerald-500/5 group-hover:bg-emerald-500/10 transition duration-500"></div>
+                    <i data-lucide="graduation-cap" class="w-8 h-8 text-emerald-400 mb-3 opacity-80 group-hover:scale-110 transition duration-300"></i>
+                    <p class="text-[10px] uppercase text-emerald-400 font-bold tracking-widest mb-2">Teaching Assistant</p>
+                    <p class="vip-ta mb-4">Eng. Abdelrahman Atef</p> 
+                    <div class="w-full h-px bg-slate-700/50 mb-4"></div>
+                    <p class="text-[10px] uppercase text-slate-400 font-bold tracking-wider mb-1">Submission Date</p>
+                    <p class="text-sm font-bold text-slate-300">March 4, 2026</p>
+                </div>
+            </div>
+        </header>
+
+        <section id="intro" class="mb-16" data-aos="fade-up">
+            <h2 class="section-title"><i data-lucide="book-open" class="text-blue-400"></i> 1. Introduction</h2>
+            <div class="glass-card p-8 report-text space-y-4 border-l-4 border-l-blue-500">
+                <p>Breast cancer is one of the most common types of cancer affecting women worldwide. Early detection plays a critical role in improving patient survival rates and treatment outcomes. In recent years, machine learning techniques have been widely used in medical diagnosis to assist doctors in detecting diseases more accurately and efficiently.</p>
+                <p>In this assignment, we use a machine learning algorithm called k-Nearest Neighbors (k-NN) to classify breast tumors as either benign (B) or malignant (M). The model is trained using the Breast Cancer Wisconsin (Diagnostic) dataset, which contains features extracted from digitized images of breast mass cell nuclei.</p>
+                <p>The main objective of this analysis is to explore the dataset, build a classification model, evaluate its performance, and interpret the results in the context of medical diagnosis.</p>
+            </div>
+        </section>
+
+        <section id="methods" class="mb-16" data-aos="fade-up">
+            <h2 class="section-title"><i data-lucide="microscope" class="text-purple-400"></i> 2. Methods</h2>
+            <div class="glass-card p-8 report-text">
+                <h3 class="sub-title mt-0">2.1 Dataset Description</h3>
+                <p>The dataset used in this project is the Breast Cancer Wisconsin Diagnostic dataset, which contains 569 instances and 30 numerical features describing characteristics of cell nuclei extracted from breast mass images. These features include measurements such as radius, texture, perimeter, area, smoothness, and concavity.</p>
+                <p class="mt-4">Each instance in the dataset is labeled as either: Benign (B) – non-cancerous tumor, or Malignant (M) – cancerous tumor. The dataset does not contain any missing values, which simplifies the preprocessing stage.</p>
+
+                <h3 class="sub-title">2.2 Data Exploration and Preprocessing</h3>
+                <p>The dataset was first loaded into the R environment and explored using several functions such as head(), str(), summary(), and sum(is.na()). The diagnosis variable was converted into a factor variable to allow it to be used as a classification label. Additionally, the ID column was removed because it does not contribute to the predictive power of the model.</p>
+
+                <h3 class="sub-title">2.3 Data Visualization</h3>
+                <p class="mb-6 text-sm text-slate-400"><i data-lucide="mouse-pointer-click" class="inline w-4 h-4 text-blue-400"></i> Click on any plot to expand it.</p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 group cursor-pointer" onclick="openLightbox('barplot_image.png')">
+                        <div class="h-48 overflow-hidden plot-img-bg flex items-center justify-center p-2 relative">
+                             <div class="absolute inset-0 bg-blue-500/10 opacity-0 group-hover:opacity-100 transition z-10 flex items-center justify-center backdrop-blur-sm">
+                                <i data-lucide="zoom-in" class="text-blue-600 w-8 h-8"></i>
+                             </div>
+                             <img src="imag3.png" alt="Bar Plot" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300/f8fafc/3b82f6?text=Insert+Bar+Plot+Image+Here';">
+                        </div>
+                        <div class="p-4">
+                            <strong class="text-blue-400 text-sm flex items-center gap-1">Bar Plot <i data-lucide="external-link" class="w-3 h-3"></i></strong>
+                            <p class="text-xs text-slate-400 mt-1 leading-tight">Shows distribution of tumor diagnoses (slight class imbalance).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 group cursor-pointer" onclick="openLightbox('5a3cc683-a888-489d-b0e8-2f41a5eeac6d.png')">
+                        <div class="h-48 overflow-hidden plot-img-bg flex items-center justify-center p-2 relative">
+                             <div class="absolute inset-0 bg-blue-500/10 opacity-0 group-hover:opacity-100 transition z-10 flex items-center justify-center backdrop-blur-sm">
+                                <i data-lucide="zoom-in" class="text-blue-600 w-8 h-8"></i>
+                             </div>
+                             <img src="imag2.png" alt="Scatter Plot" class="w-full h-full object-contain group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <strong class="text-blue-400 text-sm flex items-center gap-1">Scatter Plot <i data-lucide="external-link" class="w-3 h-3"></i></strong>
+                            <p class="text-xs text-slate-400 mt-1 leading-tight">Visualizes relationship between radius_mean and area_mean.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 group cursor-pointer" onclick="openLightbox('02fcf906-72a5-4ba6-9586-654cceef1001.png')">
+                        <div class="h-48 overflow-hidden plot-img-bg flex items-center justify-center p-2 relative">
+                             <div class="absolute inset-0 bg-blue-500/10 opacity-0 group-hover:opacity-100 transition z-10 flex items-center justify-center backdrop-blur-sm">
+                                <i data-lucide="zoom-in" class="text-blue-600 w-8 h-8"></i>
+                             </div>
+                             <img src="Imag.png" alt="Boxplot" class="w-full h-full object-contain group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <strong class="text-blue-400 text-sm flex items-center gap-1">Boxplot <i data-lucide="external-link" class="w-3 h-3"></i></strong>
+                            <p class="text-xs text-slate-400 mt-1 leading-tight">Identifies potential outliers in area_mean feature.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="sub-title">2.4 Train-Test Split & 2.5 Model Training</h3>
+                <p>To evaluate the model properly, the dataset was divided into two subsets: Training set (70%) and Testing set (30%). A random seed was set using set.seed() to ensure reproducibility.</p>
+                <p class="mt-2">The k-Nearest Neighbors (k-NN) algorithm was used for classification. In this project, the value of k = 5 was selected. This value provides a good balance between noise reduction and model flexibility. The model was implemented using the kknn package in R.</p>
+            </div>
+        </section>
+
+        <section id="results" class="mb-16" data-aos="fade-up">
+            <h2 class="section-title"><i data-lucide="target" class="text-emerald-400"></i> 3. Results & 4. Discussion</h2>
+            <div class="glass-card p-8 border-l-4 border-l-emerald-500">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-300 mb-4">3.1 Confusion Matrix</h3>
+                        <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 font-mono text-sm text-center shadow-inner">
+                            <div class="grid grid-cols-3 text-slate-500 mb-2 font-bold border-b border-slate-800 pb-2">
+                                <span>Actual\Pred</span><span class="text-emerald-400">Benign</span><span class="text-rose-400">Malignant</span>
+                            </div>
+                            <div class="grid grid-cols-3 mb-2">
+                                <span class="font-bold text-emerald-400">Benign</span><span>104</span><span>3</span>
+                            </div>
+                            <div class="grid grid-cols-3">
+                                <span class="font-bold text-rose-400">Malignant</span><span>6</span><span>57</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-slate-800/50 p-4 rounded-xl text-center border border-slate-700 hover:border-blue-500/50 transition"><span class="block text-xs text-slate-400">Accuracy</span><span class="text-2xl font-black text-blue-400">0.947</span></div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl text-center border border-slate-700 hover:border-emerald-500/50 transition"><span class="block text-xs text-slate-400">Precision</span><span class="text-2xl font-black text-emerald-400">0.95</span></div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl text-center border border-slate-700 hover:border-rose-500/50 transition"><span class="block text-xs text-slate-400">Recall</span><span class="text-2xl font-black text-rose-400">0.9047</span></div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl text-center border border-slate-700 hover:border-purple-500/50 transition"><span class="block text-xs text-slate-400">F1 Score</span><span class="text-2xl font-black text-purple-400">0.9268</span></div>
+                    </div>
+                </div>
+
+                <div class="report-text">
+                    <p>The results indicate that the k-NN classifier performs well on the breast cancer dataset. With an accuracy of approximately 94.7%, the model demonstrates strong predictive ability. In medical diagnosis, recall is particularly important because failing to detect a malignant tumor (false negative) can have serious consequences for patients. In this model, the recall value of approximately 90% indicates that most cancer cases were successfully detected.</p>
+                    <p class="mt-4">However, there were still a few misclassifications. Specifically, 6 malignant tumors were incorrectly classified as benign, which represents a potential risk in medical diagnosis. Reducing these errors is crucial for improving patient safety. Possible improvements include applying feature scaling, testing different values of k, and using more advanced models such as Random Forest or Support Vector Machines.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="bio" class="mb-16" data-aos="fade-up">
+            <h2 class="section-title"><i data-lucide="dna" class="text-rose-400"></i> 5. Biological Interpretation of the Results</h2>
+            <div class="glass-card p-8 report-text bio-highlight">
+                <p>From a biological perspective, the dataset provides quantitative measurements describing the shape, size, and texture of cell nuclei obtained from breast tumor samples. These measurements reflect important biological differences between benign and malignant tumors.</p>
+                <p class="mt-4">One key observation from the dataset is that malignant tumors tend to have larger values for features such as radius, perimeter, and area. Biologically, this reflects the fact that cancer cells often grow uncontrollably, leading to larger and more irregular tumor structures. The scatter plot between radius_mean and area_mean suggests that malignant samples are generally associated with larger tumor sizes compared to benign samples.</p>
+                <p class="mt-4">Another important feature group relates to concavity and concave points, which describe how irregular the tumor boundary is. Malignant tumors often show higher concavity values because cancerous cells invade surrounding tissue, producing more irregular and complex shapes.</p>
+                <p class="mt-4">The boxplot of area_mean also reveals several extreme values (outliers), which likely correspond to unusually large tumors. These cases may represent advanced tumor growth or more aggressive cancer behavior.</p>
+                <p class="mt-4 font-semibold text-rose-300">Overall, the analysis shows that machine learning can identify patterns in biological features that help distinguish between benign and malignant tumors. This demonstrates the potential of data mining techniques to support medical diagnosis and assist clinicians in early cancer detection.</p>
+            </div>
+        </section>
+
+        <section class="mb-16" data-aos="fade-up">
+            <h2 class="section-title"><i data-lucide="check-circle" class="text-blue-400"></i> 6. Conclusion</h2>
+            <div class="glass-card p-8 report-text">
+                <p>In this project, a k-Nearest Neighbors classifier was used to diagnose breast cancer using the Breast Cancer Wisconsin dataset. The dataset was explored, visualized, and preprocessed before building the classification model. The model achieved an accuracy of approximately 94.7%, demonstrating that machine learning techniques can be highly effective in assisting medical diagnosis.</p>
+                <p class="mt-4">Although the model performed well, further improvements could be achieved by experimenting with different algorithms and optimization techniques. Overall, this project demonstrates the potential of data mining and machine learning methods in supporting healthcare decision-making.</p>
+            </div>
+        </section>
+
+        <section id="compiler" data-aos="zoom-in-up">
+            <h2 class="section-title"><i data-lucide="terminal-square" class="text-yellow-400"></i> 7. Appendix (Interactive R Script)</h2>
+            <p class="text-slate-400 text-sm mb-6">The complete R code used for data loading, preprocessing, model training, prediction, and evaluation. Click 'Run Analysis' to simulate compilation.</p>
+            
+            <div class="compiler-window shadow-2xl">
+                <div class="compiler-header">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono">script.R - RStudio Web Engine</span>
+                    <button id="runBtn" onclick="simulateRCompilation()" class="btn-run text-white text-xs font-bold px-4 py-1.5 rounded-lg flex items-center gap-2">
+                        <i data-lucide="play" class="w-3 h-3"></i> Run Analysis
+                    </button>
+                </div>
+                
+                <textarea spellcheck="false" class="code-area">
+# --- Data Mining for Cancer Diagnosis ---
+# Author: Aboelyazed Hatem
+library(kknn)
+library(caret)
+
+# 1. Load Dataset
+cancer_data <- read.csv("wdbc.data", header = FALSE)
+
+# 2. Preprocessing
+cancer_data$Diagnosis <- as.factor(cancer_data$Diagnosis)
+cancer_data <- cancer_data[,-1] # Remove ID
+
+# 3. Train-Test Split (70/30)
+set.seed(123)
+trainIndex <- createDataPartition(cancer_data$Diagnosis, p=0.7, list=FALSE)
+trainData <- cancer_data[trainIndex,]
+testData <- cancer_data[-trainIndex,]
+
+# 4. Model Training (k-NN)
+model <- kknn(Diagnosis ~ ., train=trainData, test=testData, k=5)
+predicted <- fitted(model)
+
+# 5. Evaluate Matrix
+conf_matrix <- table(Actual=testData$Diagnosis, Predicted=predicted)
+print(conf_matrix)
+                </textarea>
+                
+                <div id="consoleArea" class="border-t border-slate-700 hidden">
+                    <div class="bg-slate-800 text-slate-400 text-[10px] px-4 py-1 font-mono uppercase">Console Output</div>
+                    <div id="terminalText" class="terminal-output"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="lightboxModal" class="fixed inset-0 z-[100] bg-black/95 hidden flex flex-col items-center justify-center opacity-0 transition-opacity duration-300">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-rose-500 transition focus:outline-none">
+            <i data-lucide="x-circle" class="w-10 h-10"></i>
+        </button>
+        <img id="lightboxImg" src="" class="max-w-[90vw] max-h-[85vh] object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300 plot-img-bg p-4" alt="Full Screen Plot">
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ once: true, offset: 50, duration: 800 });
+
+        // --- Lightbox (Modal) Logic ---
+        function openLightbox(imgSrc) {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImg');
+            
+            img.src = imgSrc;
+            modal.classList.remove('hidden');
+            
+            // Allow display block to apply before animating opacity
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                img.classList.remove('scale-95');
+                img.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImg');
+            
+            modal.classList.add('opacity-0');
+            img.classList.remove('scale-100');
+            img.classList.add('scale-95');
+            
+            // Hide after animation finishes
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close Lightbox when clicking outside the image
+        document.getElementById('lightboxModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+
+        // --- Interactive Compiler Simulation Logic ---
+        function simulateRCompilation() {
+            const btn = document.getElementById('runBtn');
+            const consoleArea = document.getElementById('consoleArea');
+            const terminal = document.getElementById('terminalText');
+            
+            // UI Loading State
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i> Compiling...';
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            consoleArea.classList.remove('hidden');
+            terminal.innerHTML = '> Starting R session...\n';
+            lucide.createIcons();
+
+            // Fake Compilation Steps
+            setTimeout(() => terminal.innerHTML += '> Loading required package: kknn\n', 600);
+            setTimeout(() => terminal.innerHTML += '> Loading required package: caret\n> Warning: package ‘caret’ was built under R version 4.5.2\n', 1200);
+            setTimeout(() => terminal.innerHTML += '> Loading dataset "wdbc.data"... Success.\n', 1800);
+            setTimeout(() => terminal.innerHTML += '> Executing k-NN training (k=5)...\n\n', 2500);
+            
+            // Final Output matching the report
+            setTimeout(() => {
+                terminal.innerHTML += `Call:
+kknn(formula = Diagnosis ~ ., train = trainData, test = testData, k = 5)
+
+Confusion Matrix:
+          Predicted
+Actual      B    M
+     B    104    3
+     M      6   57
+
+[Performance Metrics]
+Accuracy  : 0.9470588
+Precision : 0.9500000
+Recall    : 0.9047619
+F1 Score  : 0.9268293
+
+> Execution halted. [Finished in 3.4s]`;
+                
+                // Reset Button
+                btn.innerHTML = '<i data-lucide="check-circle" class="w-3 h-3"></i> Finished';
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                btn.classList.add('bg-emerald-500'); // Turn green
+                lucide.createIcons();
+                
+                // Auto scroll to terminal
+                consoleArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
